@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>송장콕 – 택배 대리점 주문 자동 입력</title>
+<meta name="description" content="카카오톡·문자로 받은 택배 주문을 자동으로 정리해 택배사 업로드용 엑셀로 만들어 주는 택배 대리점용 앱. 운영: 서줌">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#F6F7FB;--surface:#FFFFFF;--ink:#141729;--muted:#5B6180;--line:#DDE1EC;--accent:#1F3FD1;--accent-soft:#E7EBFF;--yellow:#FFC83D;
+--f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#7F8CFF;--accent-soft:#252B55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#7F8CFF;--accent-soft:#252B55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none}
+.tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+nav .links{margin-left:auto;display:flex;gap:16px;font-size:14px}
+nav .links a{color:var(--muted);text-decoration:none}
+@media (max-width:560px){nav .links{display:none}}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.3;margin:0 0 16px;font-weight:900}
+.hero h1 b{color:var(--accent)}
+.hero p{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.btn.p{background:var(--accent);color:#fff}
+.btn.s{color:var(--accent);background:transparent}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,4vw,30px);margin:0 0 8px;font-weight:900}
+.lead{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:6px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:15px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:12px 8px;text-align:center}
+th{background:var(--accent-soft);font-weight:700}
+td.l{text-align:left}
+.price{font-weight:900;color:var(--accent)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.note li{margin:4px 0}
+.ex{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}
+.ex div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.ex b{display:block;font-size:18px;color:var(--ink)}
+dl{margin:0}
+dt{font-weight:700;margin-top:14px}
+dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:26px 34px}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+footer p{margin:2px 0}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#1F3FD1"/><path d="M30 50 L64 34 L98 50 L98 88 L64 104 L30 88 Z" fill="#fff"/><path d="M30 50 L64 66 L98 50" fill="none" stroke="#1F3FD1" stroke-width="6" stroke-linejoin="round"/><path d="M64 66 L64 104" stroke="#1F3FD1" stroke-width="6"/><circle cx="98" cy="34" r="15" fill="#FFC83D"/><path d="M91 34 l5 5 l9 -10" fill="none" stroke="#1F3FD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>송장콕</a>
+  <span class="tag">가칭 · 시범 운영 중</span>
+  <div class="links"><a href="#how">사용 방법</a><a href="#price">요금</a><a href="#pay">결제·해지</a><a href="#contact">문의</a></div>
+</div></nav>
+
+<div class="wrap hero">
+  <h1>카톡·문자로 받은 택배 주문,<br><b>엑셀 타이핑 없이</b> 끝내세요</h1>
+  <p>송장콕은 택배 대리점용 안드로이드 앱입니다. 거래처가 보낸 주문 메시지에서 받는 분 이름·전화·주소를 자동으로 정리하고, 택배사에 바로 올릴 수 있는 엑셀 파일을 만들어 드립니다.</p>
+  <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="#price">요금 보기</a></div>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2>이렇게 씁니다</h2>
+  <p class="lead">하루 100건 주문 기준, 1시간 30분~2시간 걸리던 엑셀 입력을 확인 몇 번으로 줄입니다.</p>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>주문 자동 수집</h3><p>거래처 카카오톡·문자 알림에서 주문 메시지를 모읍니다. 일반 대화와 광고 문자는 걸러냅니다.</p></div>
+    <div class="card"><span class="num">2</span><h3>자동 정리·확인</h3><p>받는 분·전화·주소·박스 수를 정리하고 주소가 실제로 있는지 확인합니다. 🟢 바로 보내도 됨 · 🟡 확인 권장 · 🔴 수정 필요로 표시합니다.</p></div>
+    <div class="card"><span class="num">3</span><h3>거래처 확인 요청</h3><p>번호·주소가 잘못된 주문은 거래처에 알림톡으로 확인을 요청하고, 거래처가 고치면 자동으로 반영됩니다.</p></div>
+    <div class="card"><span class="num">4</span><h3>택배사 엑셀</h3><p>CJ대한통운 등 택배사 업로드 양식에 맞춘 엑셀을 만들어 PC로 보내 드립니다.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>요금</h2>
+  <p class="lead">월 구독료 + 주문 건수별 이용료. <b>그달 건수가 속한 줄</b>로 계산하며, 요금제를 미리 고를 필요가 없습니다. 구간이 바뀌어도 늘어난 건수만큼만 오릅니다.</p>
+  <div class="tbl"><table>
+    <tr><th>월 주문 건수</th><th>월 구독료</th><th>주문 1건당</th></tr>
+    <tr><td>1 ~ 1,000건</td><td class="price">2,900원</td><td class="price">30원</td></tr>
+    <tr><td>1,001 ~ 3,000건</td><td class="price">12,900원</td><td class="price">20원</td></tr>
+    <tr><td>3,001 ~ 7,000건</td><td class="price">30,900원</td><td class="price">14원</td></tr>
+    <tr><td>7,001 ~ 10,000건</td><td class="price">44,900원</td><td class="price">12원</td></tr>
+    <tr><td>10,001건 이상</td><td class="price">64,900원</td><td class="price">10원</td></tr>
+  </table></div>
+  <div class="ex">
+    <div>월 300건<b>11,900원</b></div>
+    <div>월 1,000건<b>32,900원</b></div>
+    <div>월 2,500건<b>62,900원</b></div>
+    <div>월 3,750건<b>83,400원</b></div>
+  </div>
+  <ul class="note">
+    <li>처음 가입하면 <b>7일간 무료</b>로 써 보실 수 있습니다. 끝나기 2일 전에 미리 알려 드리고, 그 안에 해지하면 요금이 없습니다.</li>
+    <li>모든 금액은 부가세 포함입니다.</li>
+    <li>주문 1건 = 받는 분 1명 기준입니다. 같은 받는 분의 송장이 여러 장이어도 1건입니다.</li>
+    <li>거래처 확인 요청 알림톡(선택 기능)은 발송에 성공한 건만 실제 발송 비용을 별도로 청구합니다.</li>
+    <li>시범 운영 기간(2027년 1월까지)에는 요금을 받지 않습니다. 유료 전환 전에 미리 안내합니다.</li>
+  </ul>
+</div></section>
+
+<section id="pay"><div class="wrap">
+  <h2>결제·해지·환불</h2>
+  <dl>
+    <dt>결제 방법</dt>
+    <dd>이 홈페이지에서 사업자 정보와 신용·체크카드를 등록하면, 매월 1일부터 말일까지의 사용량을 마감해 <b>다음 달 1일</b>에 등록 카드로 자동 결제됩니다. 결제 당일 오전에 지난달 사용 건수와 결제 금액을 알림톡으로 안내합니다. 사용 건수는 앱에서 언제든 확인할 수 있습니다.</dd>
+    <dt>해지</dt>
+    <dd>언제든 해지할 수 있습니다. 해지하면 해지한 날까지의 사용분만 다음 달 1일에 마지막으로 결제되고(월 구독료는 이용한 날수만큼 일할 계산), 그 뒤로는 결제되지 않습니다. 약정이나 위약금은 없습니다.</dd>
+    <dt>환불</dt>
+    <dd>이중 결제나 잘못 결제된 금액은 전액 환불합니다. 서비스 장애로 사용하지 못한 기간이 있으면 해당 금액을 조정해 드립니다.</dd>
+    <dt>결제 실패 시</dt>
+    <dd>자동 결제가 실패하면 안내 후 3일 동안 다시 결제를 시도합니다. 그래도 결제되지 않으면 결제될 때까지 주문 자동 정리 기능이 일시 중지됩니다(이미 받은 주문 자료는 그대로 보존).</dd>
+    <dt>자세한 조건</dt>
+    <dd><a href="./terms/">이용약관</a> 제6조~제10조에 요금·결제·해지·환불 조건을 정해 두었습니다.</dd>
+    <dt>증빙</dt>
+    <dd>카드 결제만 받으며, 카드 매출전표가 부가세 증빙이 됩니다(사업용 카드로 매입세액공제 가능, 세금계산서는 따로 발행하지 않음).</dd>
+  </dl>
+</div></section>
+
+<section><div class="wrap">
+  <h2>개인정보를 이렇게 다룹니다</h2>
+  <div class="grid">
+    <div class="card"><h3>고른 대화방만</h3><p>대리점이 켠 거래처 대화방과 주문으로 확인된 방의 알림만 모읍니다. 휴대폰의 모든 메시지를 서버로 보내지 않습니다.</p></div>
+    <div class="card"><h3>원문은 휴대폰에만</h3><p>주문 원문은 대리점 휴대폰에만 짧게 보관되고, 일반 대화는 곧바로 지워집니다. 서줌 서버에는 주문 내용을 저장하지 않습니다.</p></div>
+    <div class="card"><h3>처리 내용 공개</h3><p>주문 정리에 쓰는 AI 서비스와 처리 위치 등 자세한 내용은 <a href="./privacy/">개인정보처리방침</a>에 안내합니다.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>시범 사용·문의</h2>
+  <p class="lead">현재 경남 지역 택배 대리점과 시범 운영 중입니다. 시범 사용을 원하시면 연락 주세요.</p>
+  <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="tel:07079548961">070-7954-8961</a><a class="btn s" href="mailto:seojumopenrun@gmail.com?subject=%5B%EC%86%A1%EC%9E%A5%EB%B9%84%EC%84%9C%5D%20%EC%8B%9C%EB%B2%94%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98">이메일 문의</a></div>
+  <p class="note">웹 시연판(예전 버전)은 <a href="./demo/">여기</a>에서 볼 수 있습니다.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fl"><a href="./terms/"><b>이용약관</b></a><a href="./privacy/">개인정보처리방침</a><a href="./entrust/">위탁 계약</a><a href="./withdraw/">탈퇴 신청</a><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7832402434" target="_blank" rel="noopener">사업자정보 확인</a></div>
+  <p>상호 서줌 · 대표 김소원 · 사업자등록번호 783-24-02434 · 통신판매업 신고 제2026-창원성산-0525호</p>
+  <p>주소 경상남도 창원시 성산구 창이대로 737 · 대표 전화 070-7954-8961 · 이메일 seojumopenrun@gmail.com</p>
+  <p>송장콕은 서줌이 운영하는 택배 대리점용 소프트웨어 서비스입니다.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>송장콕 가입 신청</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#F6F7FB;--surface:#FFFFFF;--ink:#141729;--muted:#5B6180;--line:#DDE1EC;--accent:#1F3FD1;--accent-soft:#E3E6FF;
+--f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#8592FF;--accent-soft:#252B55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#8592FF;--accent-soft:#252B55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--accent);color:#fff}
+header .wrap{padding-block:36px 28px}
+header h1{margin:0 0 6px;font-size:clamp(24px,5vw,34px);font-weight:800}
+header p{margin:0;opacity:.9}
+main .wrap{padding-block:24px 48px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:24px}
+.summary ul{margin:6px 0 0;padding-left:20px}
+h2{font-size:18px;margin:30px 0 8px;padding-top:4px;border-top:1px solid var(--line)}
+ol{padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--accent-soft);font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:20px}
+</style>
+</head>
+<body>
+<style>
+form{display:grid;gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.req{color:#D93A3A}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:8px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:3px}
+details{margin:6px 0 2px 32px;font-size:14px}
+details summary{cursor:pointer;color:var(--accent)}
+button{font:inherit;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer;width:100%}
+button:disabled{opacity:.5}
+.msg{padding:12px 14px;border-radius:10px;display:none}
+.msg.err{display:block;background:#FDECEC;color:#A12222}
+.msg.ok{display:block;background:#E7F6EE;color:#14693D}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>송장콕 가입 신청</h1>
+  <p>택배 대리점 사업자용 · 신청 → 승인(영업일 1일 안) → 접속 코드 문자 안내</p>
+</div></header>
+<main><div class="wrap">
+<div class="summary"><strong>신청 순서</strong>
+<ul><li>아래 사업자 정보를 적고, 이용약관과 개인정보 처리 위탁 계약에 동의한 뒤 <b>대표자 성명으로 서명</b>합니다.</li>
+<li>서줌이 확인 후 승인하면 대표 휴대폰으로 <b>접속 코드</b>를 보내 드립니다. 앱 첫 화면에 코드를 넣으면 바로 씁니다.</li>
+<li>시범 운영 기간(2027년 1월까지)은 무료입니다. 유료 전환 전에 따로 알리고 카드 등록·동의를 받습니다.</li></ul></div>
+
+<form id="f" novalidate>
+<div class="box">
+  <strong>사업자 정보</strong>
+  <div class="grid2" style="margin-top:10px">
+    <div><label for="name">상호 <span class="req">*</span></label><input id="name" maxlength="40" required placeholder="예) 통영대리점"></div>
+    <div><label for="biz_no">사업자등록번호 <span class="req">*</span></label><input id="biz_no" inputmode="numeric" maxlength="12" required placeholder="000-00-00000"></div>
+    <div><label for="owner">대표자 성명 <span class="req">*</span></label><input id="owner" maxlength="20" required autocomplete="name"></div>
+    <div><label for="phone">대표 휴대폰 <span class="req">*</span></label><input id="phone" inputmode="tel" maxlength="13" required placeholder="010-0000-0000" autocomplete="tel"></div>
+    <div><label for="email">이메일</label><input id="email" type="email" maxlength="80" autocomplete="email"></div>
+    <div><label for="courier">주로 쓰는 택배사</label><select id="courier"><option>CJ대한통운</option><option>롯데택배</option><option>한진택배</option><option>로젠택배</option><option>우체국택배</option><option>기타</option></select></div>
+    <div><label for="daily">하루 주문 건수(대략)</label><input id="daily" inputmode="numeric" maxlength="6" placeholder="예) 100"></div>
+    <div><label for="address">사업장 주소</label><input id="address" maxlength="120"></div>
+  </div>
+  <div class="hp" aria-hidden="true"><label for="website">웹사이트</label><input id="website" tabindex="-1" autocomplete="off"></div>
+</div>
+
+<div class="box">
+  <strong>동의</strong>
+  <label class="chk"><input type="checkbox" id="all"> <span><b>전체 동의</b></span></label>
+  <hr style="border:0;border-top:1px solid var(--line);margin:6px 0">
+  <label class="chk"><input type="checkbox" class="ag" data-k="terms"> <span><span class="req">[필수]</span> <a href="../terms/" target="_blank">송장콕 이용약관</a> 동의 <span class="muted" data-v="terms"></span></span></label>
+  <label class="chk"><input type="checkbox" class="ag" data-k="entrust"> <span><span class="req">[필수]</span> <a href="../entrust/" target="_blank">개인정보 처리 위탁 계약</a> 체결 동의 <span class="muted" data-v="entrust"></span><br><span class="muted">거래처 주문 속 받는 분 정보를 서줌이 수탁자로서 처리하는 계약입니다(개인정보 보호법 제26조).</span></span></label>
+  <label class="chk"><input type="checkbox" class="ag" data-k="privacy_collect"> <span><span class="req">[필수]</span> 가입 신청자 정보 수집·이용 동의 <span class="muted" data-v="privacy_collect"></span></span></label>
+  <details id="pc"><summary>내용 보기</summary>
+    <div class="tbl"><table>
+      <tr><th>항목</th><th>목적</th><th>보유 기간</th></tr>
+      <tr><td>상호, 사업자등록번호, 대표자 성명, 대표 휴대폰, (선택) 이메일·사업장 주소·택배사·하루 주문 건수</td><td>가입 확인, 계약 체결·이행, 접속 코드 발급·안내, 요금 정산, 공지·연락</td><td>탈퇴 후 5년 (전자상거래법상 계약·대금 기록 보관 기간)</td></tr>
+      <tr><td>동의 기록: 서명한 성명, 동의 시각, 약관·계약 버전, 접속 IP, 브라우저 정보</td><td>계약 체결 증빙</td><td>탈퇴 후 5년</td></tr>
+    </table></div>
+    <p class="muted">동의하지 않을 수 있으나, 동의하지 않으면 가입할 수 없습니다.</p>
+  </details>
+</div>
+
+<div class="box">
+  <label for="signer">전자 서명 <span class="req">*</span></label>
+  <p class="muted" style="margin:0 0 6px">위 내용을 확인하고 계약에 동의한다는 뜻으로 <b>대표자 성명</b>을 똑같이 입력해 주세요.</p>
+  <input id="signer" maxlength="20" required autocomplete="off">
+</div>
+
+<div id="msg" class="msg" role="status" aria-live="polite"></div>
+<button id="go" type="submit">동의하고 가입 신청</button>
+</form>
+</div></main>
+<footer><div class="wrap">상호 서줌 · 대표 김소원 · 사업자등록번호 783-24-02434 · 통신판매업 신고 제2026-창원성산-0525호 · 주소 경상남도 창원시 성산구 창이대로 737 · 070-7954-8961<br><a href="../">서비스 안내</a> · <a href="../terms/">이용약관</a> · <a href="../entrust/">개인정보 처리 위탁 계약</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../join/">가입 신청</a> · <a href="../withdraw/">탈퇴 신청</a></div></footer>
+<script>
+const API = "https://eslhihrqkfwipbsprrbh.supabase.co/functions/v1/join";
+const $ = (id) => document.getElementById(id);
+let DOCS = null, HASH = {};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function load(){
+  try{
+    const r = await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op:"docs"})});
+    DOCS = (await r.json()).docs;
+    for (const k in DOCS){ const el=document.querySelector(`[data-v="${k}"]`); if(el) el.textContent=`(버전 ${DOCS[k].v})`; }
+    // 신청자가 본 문서 원문의 지문(SHA-256)을 함께 기록
+    for (const [k,u] of [["terms","../terms/"],["entrust","../entrust/"]]){ try{ HASH[k]=await sha(await (await fetch(u,{cache:"no-store"})).text()); }catch(e){} }
+    HASH.privacy_collect = await sha($("pc").innerText);
+  }catch(e){ show("err","서버에 연결하지 못했습니다. 잠시 뒤 새로고침해 주세요."); }
+}
+function show(t,m){const e=$("msg");e.className="msg "+t;e.textContent=m;}
+$("all").addEventListener("change",e=>document.querySelectorAll(".ag").forEach(c=>c.checked=e.target.checked));
+document.querySelectorAll(".ag").forEach(c=>c.addEventListener("change",()=>{$("all").checked=[...document.querySelectorAll(".ag")].every(x=>x.checked);}));
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!DOCS) { show("err","약관 정보를 불러오지 못했습니다. 새로고침해 주세요."); return; }
+  if (![...document.querySelectorAll(".ag")].every(x=>x.checked)) { show("err","필수 항목에 모두 동의해 주세요."); return; }
+  const agree = {}; for (const k in DOCS) agree[k] = { v: DOCS[k].v, h: HASH[k] || "" };
+  const body = { op:"apply", name:$("name").value, biz_no:$("biz_no").value, owner:$("owner").value, phone:$("phone").value, email:$("email").value,
+    courier:$("courier").value, daily:$("daily").value, address:$("address").value, signer:$("signer").value, website:$("website").value, agree };
+  $("go").disabled = true; show("ok","보내는 중…");
+  try{
+    const r = await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+    const d = await r.json().catch(()=>({}));
+    if (!r.ok) { show("err", d.error || ("오류 "+r.status)); $("go").disabled=false; return; }
+    $("f").querySelectorAll("input,select,button").forEach(x=>x.disabled=true);
+    show("ok", `신청을 받았습니다 (${d.name}). 확인 후 대표 휴대폰으로 접속 코드를 보내 드립니다. 문의 070-7954-8961`);
+  }catch(err){ show("err","보내지 못했습니다. 인터넷 연결을 확인해 주세요."); $("go").disabled=false; }
+});
+load();
+</script>
+</body>
+</html>
