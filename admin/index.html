@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>송장콕 관리</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 :root{--bg:#F6F7FB;--surface:#FFFFFF;--ink:#141729;--muted:#5B6180;--line:#DDE1EC;--accent:#1F3FD1;--accent-soft:#E3E6FF;
---f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+--f-body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#8592FF;--accent-soft:#252B55;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0E1020;--surface:#171A2E;--ink:#ECEEF8;--muted:#9AA0BE;--line:#2B3049;--accent:#8592FF;--accent-soft:#252B55;color-scheme:dark}
 *{box-sizing:border-box}
@@ -54,13 +55,20 @@ h2{border:0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>송장콕 관리</h1><p>가입 승인 · 접속 코드 발급 · 탈퇴 처리 (대표 전용)</p></div></header>
+<header><div class="wrap"><h1>송장콕 관리</h1><p>가입 승인 · 접속 코드 발급 · 청구·미납 · 탈퇴 처리 (대표 전용)</p></div></header>
 <main><div class="wrap">
 <div class="card" id="login">
   <label for="key"><b>관리자 비밀번호</b> <span class="muted">(Supabase Secrets ADMIN_KEY 값 · 이 탭을 닫으면 잊음)</span></label>
   <div class="row" style="margin-top:6px"><input id="key" type="password" autocomplete="off" style="flex:1;min-width:200px"><button class="pri" id="enter">열기</button></div>
 </div>
 <div id="msg" class="muted"></div>
+<div id="bill" hidden>
+  <h2>청구·결제</h2>
+  <div class="row"><input id="bMonth" type="month" style="width:auto"><button id="bLoad">보기</button><button id="bGen">이 달 청구서 만들기</button><button id="bSweep">미납 정지 점검</button></div>
+  <p class="muted" style="margin:4px 0">청구서는 매달 1일 0시에 자동으로 만들어지고 카드 자동결제·정지도 자동입니다. 아래 버튼은 빠졌을 때만 쓰세요. 계좌이체 회원은 입금을 확인한 뒤 [입금 확인]을 누르면 바로 정지가 풀립니다.</p>
+  <div id="bSum" style="font-weight:700"></div>
+  <div class="tbl"><table><thead><tr><th>대리점</th><th>월</th><th>주문</th><th>청구액</th><th>기한</th><th>상태</th><th></th></tr></thead><tbody id="bList"></tbody></table></div>
+</div>
 <div id="list"></div>
 </div></main>
 <div id="codebox" role="dialog" aria-modal="true"><div class="in">
@@ -71,14 +79,15 @@ h2{border:0}
 </div></div>
 <script>
 const API = "https://eslhihrqkfwipbsprrbh.supabase.co/functions/v1/join";
+const BAPI = "https://eslhihrqkfwipbsprrbh.supabase.co/functions/v1/billing";
 const $ = (id) => document.getElementById(id);
 let KEY = ""; try { KEY = sessionStorage.getItem("sjk") || ""; } catch(e) {}
 const ST = { pending:"신청 대기", withdraw_req:"탈퇴 신청", active:"사용 중", suspended:"정지", rejected:"반려", withdrawn:"탈퇴" };
 const ORDER = ["pending","withdraw_req","active","suspended","rejected","withdrawn"];
 // 신청자가 적은 값은 모두 textContent로만 표시(스크립트 주입 방지)
 function el(tag, attrs = {}, ...kids) { const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k === "on") for (const [ev,f] of Object.entries(v)) e.addEventListener(ev,f); else if (k === "cls") e.className = v; else e.setAttribute(k, v); } for (const c of kids) if (c != null) e.append(c instanceof Node ? c : String(c)); return e; }
-async function call(body) {
-  const r = await fetch(API, { method:"POST", headers:{ "content-type":"application/json", "x-admin-key": KEY }, body: JSON.stringify(body) });
+async function call(body, url = API) {
+  const r = await fetch(url, { method:"POST", headers:{ "content-type":"application/json", "x-admin-key": KEY }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((d.error || ("오류 " + r.status)) + (d.detail ? " · " + d.detail : ""));
   return d;
@@ -122,6 +131,15 @@ function card(a) {
   if (a.status === "active") B("이용 정지", "dng", () => confirm("대리점 전체를 정지할까요? 모든 코드가 1분 안에 막힙니다.") && act(() => call({ op:"status", id:a.id, status:"suspended" })));
   if (a.status === "suspended") B("정지 해제", "", () => act(() => call({ op:"status", id:a.id, status:"active" })));
   if (a.status !== "withdrawn" && a.status !== "pending") B("탈퇴 처리", "dng", () => confirm(`'${a.name}' 탈퇴 처리할까요? 모든 코드가 정지되고 되돌릴 수 없습니다(다시 쓰려면 재가입).`) && act(() => call({ op:"withdraw_done", id:a.id })));
+  if (a.status !== "pending" && a.status !== "withdrawn" && a.status !== "rejected") {
+    const pm = a.pay_method === "transfer" ? "transfer" : "card";
+    B(pm === "card" ? "결제: 카드 → 계좌이체로" : "결제: 계좌이체 → 카드로", "", () => confirm(pm === "card" ? "계좌이체(세금계산서) 회원으로 바꿀까요? 1년 약정 할인은 해제됩니다." : "카드 자동결제 회원으로 바꿀까요? (대리점이 결제 화면에서 카드를 등록해야 합니다)") && act(() => call({ op:"set_method", id:a.id, pay_method: pm === "card" ? "transfer" : "card" }, BAPI)));
+    if (pm === "card") B(a.contract_until ? "1년 약정 해제" : "1년 약정 시작", "", () => {
+      if (a.contract_until) { if (confirm("약정을 해제할까요? (중도 해지 정산은 약관 제6조의2대로 따로 청구)")) act(() => call({ op:"set_contract", id:a.id, from:"" }, BAPI)); return; }
+      const f = prompt("약정 시작일 (YYYY-MM-DD) — 이 날이 속한 달부터 12개월 10% 할인", new Date(Date.now() + 9*3600e3).toISOString().slice(0,10));
+      if (f && /^\d{4}-\d{2}-\d{2}$/.test(f.trim())) act(() => call({ op:"set_contract", id:a.id, from:f.trim() }, BAPI));
+    });
+  }
   B("이름 바꾸기", "", () => { const n = prompt("정산 이름 (예: 통영대리점) — 바꾸면 이전 사용 기록과 따로 집계됩니다", a.name); if (n && n.trim() && n.trim() !== a.name) act(() => call({ op:"update", id:a.id, name:n.trim() })); });
   B("메모", "", () => { const m = prompt("메모", a.memo || ""); if (m !== null) act(() => call({ op:"update", id:a.id, memo:m })); });
   return el("div", { cls:"card" },
@@ -129,6 +147,7 @@ function card(a) {
     el("div", {}, `${a.owner} · `, el("a", { href:"tel:" + a.phone }, fmtPhone(a.phone)), ` · 사업자 ${fmtBiz(a.biz_no)}`),
     el("div", { cls:"muted" }, [a.courier, a.daily ? `하루 ${a.daily}건` : "", a.email, a.address, `신청 ${when(a.created_at)}`, a.approved_at ? `승인 ${when(a.approved_at)}` : ""].filter(Boolean).join(" · ")),
     a.memo ? el("div", { cls:"muted" }, "메모: " + a.memo) : null,
+    a.status !== "pending" ? el("div", { cls:"muted" }, `결제: ${a.pay_method === "transfer" ? "계좌이체(세금계산서)" : "카드 자동결제"}${a.contract_until ? ` · 1년 약정 ~${a.contract_until}` : ""}${a.suspend_reason === "unpaid" ? " · ⚠ 미납 정지" : a.suspend_reason === "admin" ? " · 관리자 정지" : ""}`) : null,
     wr ? el("div", { style:"color:#D93A3A;font-weight:700" }, wr) : null,
     el("div", { cls:"muted", style:"font-size:12px" }, "동의: " + (cons || "기록 없음")),
     codes, btns);
@@ -149,8 +168,33 @@ async function load() {
     }
     if (!d.agencies.length) L.append(el("p", { cls:"muted" }, "아직 신청이 없습니다."));
     $("msg").textContent = "";
+    $("bill").hidden = false; loadBill();
   } catch (e) { $("msg").textContent = "⚠ " + e.message; $("login").style.display = ""; }
 }
+// 청구·결제 (billing 함수, SQL 010 실행 후)
+const won = (n) => Number(n||0).toLocaleString("ko-KR") + "원";
+const kToday = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+if (!$("bMonth").value) { const d = new Date(Date.now() + 9*3600e3); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 1); $("bMonth").value = d.toISOString().slice(0,7); }
+async function loadBill() {
+  const T = $("bList"); T.replaceChildren(); $("bSum").textContent = "";
+  try {
+    const d = await call({ op:"list", month:$("bMonth").value }, BAPI);
+    const t = kToday(); let sum = 0, paid = 0, unpaid = 0;
+    for (const i of d.invoices) {
+      sum += i.total; if (i.paid_at) paid += i.total; else unpaid += i.total;
+      const late = !i.paid_at && i.total > 0 && i.due_date < t;
+      const st = i.paid_at ? `${{ card_auto:"자동결제", card:"카드", transfer:"계좌이체", admin:"수동", free:"무료" }[i.paid_by] || "납부"} ${when(i.paid_at)}` : (late ? "⚠ 미납(정지 대상)" : `대기${i.tries ? ` · 실패 ${i.tries}회` : ""}`);
+      const btn = !i.paid_at && i.total > 0 ? el("button", { on:{ click:() => { const m = prompt(`${i.agencies?.name} ${i.month} ${won(i.total)} 입금 확인 — 메모(입금자명 등)`, ""); if (m !== null) act(() => call({ op:"mark_paid", id:i.id, by:"transfer", memo:m }, BAPI)); } } }, "입금 확인") : null;
+      T.append(el("tr", { style: late ? "color:#D93A3A;font-weight:700" : "" }, el("td", {}, i.agencies?.name || ""), el("td", {}, i.month), el("td", {}, Number(i.orders).toLocaleString()),
+        el("td", { title: i.last_error || "" }, won(i.total) + (i.discount ? ` (할인 ${won(i.discount)})` : "")), el("td", {}, i.due_date), el("td", {}, st), el("td", {}, btn)));
+    }
+    $("bSum").textContent = d.invoices.length ? `${$("bMonth").value} · ${d.invoices.length}건 · 청구 ${won(sum)} · 납부 ${won(paid)} · 미납 ${won(unpaid)}` : "이 달 청구서가 없습니다.";
+  } catch (e) { $("bSum").textContent = "청구 정보를 못 불러왔습니다(SQL 010·billing 함수 배포 전이면 정상): " + e.message; }
+}
+$("bLoad").onclick = loadBill;
+$("bMonth").onchange = loadBill;
+$("bGen").onclick = () => confirm(`${$("bMonth").value} 사용분 청구서를 지금 만들까요? (이미 있는 대리점은 건너뜀, 기한은 오늘 기준 3영업일)`) && act(() => call({ op:"gen", month:$("bMonth").value }, BAPI), d => alert(`${d.made.length}건 만들었습니다`));
+$("bSweep").onclick = () => act(() => call({ op:"sweep" }, BAPI), d => alert(`정지 ${d.result?.suspended ?? 0} · 재개 ${d.result?.resumed ?? 0}`));
 $("enter").onclick = () => { KEY = $("key").value.trim(); load(); };
 $("key").addEventListener("keydown", e => { if (e.key === "Enter") $("enter").click(); });
 load();
