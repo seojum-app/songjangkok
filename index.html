@@ -25,10 +25,11 @@ nav .links{margin-left:auto;display:flex;gap:16px;font-size:14px}
 nav .links a{color:var(--muted);text-decoration:none}
 .nbtn{margin-left:4px;padding:7px 14px;border-radius:10px;background:var(--accent);color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 @media (max-width:560px){nav .links{display:none}.nbtn{margin-left:auto}.tag{display:none}}
-html{scroll-padding-top:72px}
-.hero{padding:48px 0 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
-.hero-img{width:100%;height:auto;max-width:420px;justify-self:center;display:block}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.hero-img{max-width:300px;order:-1;margin:0 auto}}
+html{scroll-padding-top:60px}
+.hero{padding-top:48px;padding-bottom:36px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero-pic{justify-self:center;width:100%;max-width:440px}
+.hero-img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 12px 32px rgba(20,23,41,.14)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:20px}.hero-pic{max-width:420px;order:-1;margin:0 auto}.hero-img{aspect-ratio:4/3;object-fit:cover;object-position:60% 30%}}
 .hero h1{font-size:clamp(28px,6vw,46px);line-height:1.3;margin:0 0 16px;font-weight:900}
 .hero h1 b{color:var(--accent)}
 .hero p{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
@@ -78,64 +79,7 @@ footer p{margin:2px 0}
   <p>송장콕은 택배 대리점용 안드로이드 앱입니다. 거래처가 보낸 주문 메시지에서 받는 분 이름·전화·주소를 자동으로 정리하고, 택배사에 바로 올릴 수 있는 엑셀 파일을 만들어 드립니다.</p>
   <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="#price">요금 보기</a></div>
   </div>
-  <svg class="hero-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="휴대폰으로 정리된 주문을 보며 웃는 택배 대리점 대표 일러스트">
-  <!-- 배경 -->
-  <circle cx="215" cy="190" r="170" fill="#E7EBFF"/>
-  <circle cx="345" cy="70" r="22" fill="#FFC83D" opacity=".9"/>
-  <!-- 뒤 선반 상자 -->
-  <g>
-    <rect x="40" y="250" width="92" height="74" rx="6" fill="#D9A866"/><rect x="40" y="250" width="92" height="14" rx="4" fill="#C8924E"/>
-    <rect x="76" y="250" width="20" height="74" fill="#E9C48E"/>
-    <rect x="52" y="190" width="72" height="60" rx="6" fill="#E2B477"/><rect x="80" y="190" width="16" height="60" fill="#F0D3A4"/>
-    <rect x="56" y="226" width="26" height="16" rx="2" fill="#fff"/><path d="M60 231h18M60 236h12" stroke="#9AA0BE" stroke-width="2"/>
-    <rect x="300" y="262" width="86" height="62" rx="6" fill="#D9A866"/><rect x="334" y="262" width="18" height="62" fill="#E9C48E"/>
-    <rect x="310" y="280" width="26" height="16" rx="2" fill="#fff"/><path d="M314 285h18M314 290h12" stroke="#9AA0BE" stroke-width="2"/>
-  </g>
-  <!-- 몸 (작업 조끼) -->
-  <path d="M120 380 C124 300 160 268 215 268 C270 268 306 300 310 380 Z" fill="#2B3A8F"/>
-  <path d="M188 272 L215 318 L242 272 Z" fill="#fff"/>
-  <path d="M158 288 C170 300 176 330 176 380 L150 380 C150 340 150 305 158 288Z" fill="#1F3FD1"/>
-  <path d="M272 288 C260 300 254 330 254 380 L280 380 C280 340 280 305 272 288Z" fill="#1F3FD1"/>
-  <rect x="246" y="318" width="22" height="16" rx="3" fill="#FFC83D"/>
-  <!-- 목 -->
-  <rect x="200" y="236" width="30" height="36" rx="10" fill="#F2C29B"/>
-  <!-- 얼굴 -->
-  <ellipse cx="215" cy="190" rx="54" ry="60" fill="#F7CFAE"/>
-  <ellipse cx="162" cy="196" rx="9" ry="13" fill="#F2C29B"/><ellipse cx="268" cy="196" rx="9" ry="13" fill="#F2C29B"/>
-  <!-- 머리 -->
-  <path d="M160 182 C156 136 186 118 218 120 C252 122 276 142 270 184 C266 166 258 156 246 152 C230 160 198 160 180 154 C168 160 162 170 160 182Z" fill="#2A2A35"/>
-  <path d="M206 128 C214 120 232 120 240 128" stroke="#3B3B48" stroke-width="3" fill="none" opacity=".6"/>
-  <!-- 눈썹 -->
-  <path d="M182 172 q12 -7 24 -1" stroke="#2A2A35" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M224 171 q12 -6 24 1" stroke="#2A2A35" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <!-- 웃는 눈 (아래를 보는 초승달) -->
-  <path d="M184 192 q10 9 20 0" stroke="#2A2A35" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M226 192 q10 9 20 0" stroke="#2A2A35" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <!-- 볼 -->
-  <ellipse cx="183" cy="212" rx="11" ry="7" fill="#F29C8A" opacity=".55"/><ellipse cx="247" cy="212" rx="11" ry="7" fill="#F29C8A" opacity=".55"/>
-  <!-- 코 -->
-  <path d="M215 198 q-5 14 2 16" stroke="#D99B78" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <!-- 입 -->
-  <path d="M196 224 q19 20 38 0 q-19 6 -38 0Z" fill="#B8423A"/><path d="M200 225 q15 5 30 0" stroke="#fff" stroke-width="3" fill="none"/>
-  <!-- 팔 + 휴대폰 -->
-  <path d="M262 300 C286 300 300 282 302 262 L318 262 C318 294 296 322 262 322Z" fill="#2B3A8F"/>
-  <g transform="rotate(-12 312 228)">
-    <rect x="286" y="178" width="58" height="104" rx="10" fill="#141729"/>
-    <rect x="291" y="186" width="48" height="86" rx="5" fill="#fff"/>
-    <rect x="296" y="192" width="38" height="8" rx="2" fill="#1F3FD1"/>
-    <circle cx="301" cy="210" r="4" fill="#22B573"/><rect x="308" y="207" width="24" height="5" rx="2" fill="#C9CEE0"/>
-    <circle cx="301" cy="222" r="4" fill="#22B573"/><rect x="308" y="219" width="22" height="5" rx="2" fill="#C9CEE0"/>
-    <circle cx="301" cy="234" r="4" fill="#22B573"/><rect x="308" y="231" width="24" height="5" rx="2" fill="#C9CEE0"/>
-    <circle cx="301" cy="246" r="4" fill="#22B573"/><rect x="308" y="243" width="18" height="5" rx="2" fill="#C9CEE0"/>
-    <rect x="296" y="256" width="38" height="10" rx="3" fill="#1F3FD1"/>
-  </g>
-  <ellipse cx="300" cy="262" rx="16" ry="13" fill="#F7CFAE"/>
-  <!-- 반짝임 -->
-  <g fill="#FFC83D"><path d="M352 150 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/><path d="M372 200 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/></g>
-  <!-- 말풍선 -->
-  <g><rect x="300" y="96" width="104" height="40" rx="12" fill="#fff" stroke="#DDE1EC"/><path d="M322 136 l-6 12 l16 -12z" fill="#fff"/>
-  <text x="352" y="122" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="900" fill="#1F3FD1">엑셀 끝!</text></g>
-</svg>
+  <picture class="hero-pic"><source srcset="img/owner.webp" type="image/webp"><img class="hero-img" src="img/owner.jpg" width="880" height="805" alt="택배 상자가 쌓인 대리점 사무실에서 휴대폰을 보며 웃는 대표" fetchpriority="high"></picture>
 </div>
 
 <section id="how"><div class="wrap">
