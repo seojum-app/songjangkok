@@ -29,8 +29,9 @@ html{scroll-padding-top:60px}
 .hero{padding-top:48px;padding-bottom:36px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
 .hero-pic{justify-self:center;width:100%;max-width:440px}
 .hero-img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 12px 32px rgba(20,23,41,.14)}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:20px}.hero-pic{max-width:420px;order:-1;margin:0 auto}.hero-img{aspect-ratio:4/3;object-fit:cover;object-position:60% 30%}}
-.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.3;margin:0 0 16px;font-weight:900}
+@media (max-width:760px){.hero h1{font-size:clamp(26px,7.4vw,40px)}.hero{grid-template-columns:1fr;padding-top:20px}.hero-pic{max-width:420px;order:-1;margin:0 auto}.hero-img{aspect-ratio:4/3;object-fit:cover;object-position:60% 30%}}
+.nw{white-space:nowrap}
+.hero h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;margin:0 0 16px;font-weight:900}
 .hero h1 b{color:var(--accent)}
 .hero p{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -75,7 +76,7 @@ footer p{margin:2px 0}
 
 <div class="wrap hero">
   <div>
-  <h1>카톡·문자로 받은 택배 주문,<br><b>엑셀 타이핑 없이</b> 끝내세요</h1>
+  <h1><span class="nw">카톡·문자 택배 주문,</span><br><span class="nw">아직도 직접 치시나요?</span><br><b class="nw">이제 확인만 누르세요</b></h1>
   <p>송장콕은 택배 대리점용 안드로이드 앱입니다. 거래처가 보낸 주문 메시지에서 받는 분 이름·전화·주소를 자동으로 정리하고, 택배사에 바로 올릴 수 있는 엑셀 파일을 만들어 드립니다.</p>
   <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="#price">요금 보기</a></div>
   </div>
