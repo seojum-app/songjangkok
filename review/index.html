@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>송장콕 – 결제 심사용</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<style>
+:root{--bg:#F6F7FB;--surface:#fff;--ink:#141729;--muted:#5B6180;--line:#DDE1EC;--accent:#1F3FD1;--accent-soft:#E3E6FF;--yellow:#FFC83D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.7;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header.top{background:var(--accent);color:#fff}header.top .wrap{padding-block:26px 20px}
+header.top h1{margin:0 0 4px;font-size:26px;font-weight:800}header.top p{margin:0;opacity:.9}
+main .wrap{padding-block:20px 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.card h2{margin:0 0 10px;font-size:17px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;width:100%}
+button{font:inherit;font-weight:800;font-size:15px;padding:13px 16px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;width:100%;margin-top:12px}
+button.s{background:#fff;color:var(--accent)}
+.muted{color:var(--muted);font-size:13px}
+.big{font-size:30px;font-weight:900;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+.ok{background:#EAF7F0;color:#1E8A4C;border-radius:10px;padding:10px 12px;font-weight:800;margin-top:12px}
+.note{background:#FFF8E5;border:1px solid #F3DFA2;border-radius:12px;padding:10px 12px;font-size:13px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;background:#fff}footer .wrap{padding-block:18px}footer p{margin:3px 0}
+</style>
+</head>
+<body>
+<style>
+.snav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.snav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;height:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.snav .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.snav .lk{margin-left:auto;display:flex;gap:14px;font-size:14px}.snav .lk a{color:var(--muted);text-decoration:none}
+.snav .nb{padding:7px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (max-width:560px){.snav .lk{display:none}.snav .nb{margin-left:auto}}
+</style>
+<nav class="snav" aria-label="송장콕 메뉴"><div class="in"><a class="brand" href="/" title="송장콕 홈"><svg width="30" height="30" viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#1F3FD1"/><path d="M30 50 L64 34 L98 50 L98 88 L64 104 L30 88 Z" fill="#fff"/><path d="M30 50 L64 66 L98 50" fill="none" stroke="#1F3FD1" stroke-width="6" stroke-linejoin="round"/><path d="M64 66 L64 104" stroke="#1F3FD1" stroke-width="6"/><circle cx="98" cy="34" r="15" fill="#FFC83D"/><path d="M91 34 l5 5 l9 -10" fill="none" stroke="#1F3FD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>송장콕</a><div class="lk" style="margin-left:auto"><a href="/#how">사용 방법</a><a href="/#price">요금</a><a href="/#contact">문의</a></div></div></nav>
+<header class="top"><div class="wrap"><h1>송장콕 결제</h1><p>카드 정기결제(자동결제) 등록 · 이용 요금 결제</p></div></header>
+<main><div class="wrap">
+<div class="note">이 페이지는 <b>결제대행사(KICC 이지페이)·카드사 심사용</b> 화면입니다. 실제 대리점 회원은 가입 승인 후 같은 경로로 카드를 등록합니다.</div>
+
+<div class="card" id="login">
+  <h2>로그인</h2>
+  <label for="id">아이디</label><input id="id" autocomplete="username" placeholder="아이디">
+  <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호">
+  <button id="go">로그인</button>
+  <p class="muted" id="lmsg" style="margin:8px 0 0"></p>
+</div>
+
+<div id="app" hidden>
+  <div class="card">
+    <h2>이번 달 이용 요금</h2>
+    <div class="muted">심사용대리점 · 2027년 2월 사용분 (예시)</div>
+    <table>
+      <tr><td>월 구독료 (1~1,000건 구간)</td><td>2,900원</td></tr>
+      <tr><td>주문 이용료 300건 × 31원</td><td>9,300원</td></tr>
+      <tr><td>부가세 (10%)</td><td>1,220원</td></tr>
+    </table>
+    <div style="margin-top:10px" class="muted">결제 금액</div>
+    <div class="big">13,420원</div>
+    <p class="muted" style="margin:6px 0 0">매월 1일, 등록한 카드로 지난달 사용분이 자동 결제됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>① 카드 자동결제 등록 (정기결제)</h2>
+    <p class="muted" style="margin:0">카드를 한 번 등록하면 매월 1일 이용 요금이 자동 결제됩니다. 카드 번호는 결제대행사(KICC)가 보관하며 송장콕 서버에는 저장되지 않습니다.</p>
+    <button id="bill">카드 등록하기 (정기결제)</button>
+    <div id="bmsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 지금 바로 결제 (일반결제)</h2>
+    <p class="muted" style="margin:0">자동결제가 실패했거나 다른 카드로 내고 싶을 때 이번 달 요금을 바로 결제합니다.</p>
+    <button id="pay" class="s">13,420원 카드로 결제</button>
+    <div id="pmsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>환불·해지 안내</h2>
+    <p class="muted" style="margin:0">이용 요금은 매월 사용한 만큼만 다음 달 1일에 청구하며, 기본 요금은 약정·위약금이 없습니다. 결제 취소·환불 문의: 070-7954-8961 · seojumopenrun@gmail.com (<a href="/terms/">이용약관</a> 제6조~제10조)</p>
+  </div>
+  <button id="out" class="s">로그아웃</button>
+</div>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7832402434" target="_blank" rel="noopener">사업자정보 확인</a></p>
+  <p>상호 서줌 · 대표 김소원 · 사업자등록번호 783-24-02434 · 통신판매업 신고 제2026-창원성산-0525호</p>
+  <p>주소 경상남도 창원시 성산구 창이대로 737 · 대표 전화 070-7954-8961 · 이메일 seojumopenrun@gmail.com</p>
+</div></footer>
+<script>
+// 심사용 계정 (카드사 심사 전용, 실제 회원 정보 없음)
+const REVIEW_ID = "review.kicc@songjangkok.com", REVIEW_PW = "songjangkoktest";
+// 포트원 값 (공개값). [정기결제] 채널 키와 [일반결제] 채널 키를 따로 넣음 — 대표님이 포트원 콘솔에서 확인해 알려 주면 채움
+const STORE_ID = "store-539484f2-1ac2-4654-ab6c-dd44039211b9";
+const BILLING_CHANNEL = "channel-key-f5394e36-75c8-4fe0-a5fa-682e7bb8e861";   // 테스트: 송장콕 정기결제 테스트 (KICC T0022468)
+const PAY_CHANNEL = "channel-key-365cf249-40e5-44fa-8eed-c5a94a0a611d";       // 테스트: 서줌-카드결제-kicc테스트
+const $ = (i) => document.getElementById(i);
+let on = false; try { on = sessionStorage.getItem("sjk_review") === "1"; } catch (e) {}
+const show = () => { $("login").hidden = on; $("app").hidden = !on; };
+$("go").onclick = () => {
+  if ($("id").value.trim() === REVIEW_ID && $("pw").value === REVIEW_PW) { on = true; try { sessionStorage.setItem("sjk_review", "1"); } catch (e) {} show(); }
+  else $("lmsg").textContent = "아이디 또는 비밀번호가 맞지 않습니다.";
+};
+$("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("go").click(); });
+$("out").onclick = () => { on = false; try { sessionStorage.removeItem("sjk_review"); } catch (e) {} show(); };
+const msg = (el, t, ok) => { $(el).innerHTML = t ? `<div class="${ok ? "ok" : "muted"}" style="margin-top:10px">${t}</div>` : ""; };
+const back = (k) => location.origin + location.pathname + "?done=" + k;
+$("bill").onclick = async () => {
+  if (!window.PortOne || !STORE_ID || !BILLING_CHANNEL) return msg("bmsg", "결제창 설정 준비 중입니다.");
+  try {
+    const r = await PortOne.requestIssueBillingKey({ storeId: STORE_ID, channelKey: BILLING_CHANNEL, billingKeyMethod: "CARD",
+      issueId: "sjkreview" + Date.now().toString(36), issueName: "송장콕 이용 요금 자동결제 등록",
+      customer: { customerId: "review-agency", fullName: "심사용대리점", phoneNumber: "07079548961", email: "seojumopenrun@gmail.com" }, redirectUrl: back("bill") });
+    if (r && r.code) msg("bmsg", "카드 등록이 취소되었습니다: " + (r.message || r.code)); else if (r) msg("bmsg", "✓ 카드 자동결제가 등록되었습니다. 매월 1일에 자동 결제됩니다.", true);
+  } catch (e) { msg("bmsg", "오류: " + (e.message || e)); }
+};
+$("pay").onclick = async () => {
+  if (!window.PortOne || !STORE_ID || !PAY_CHANNEL) return msg("pmsg", "결제창 설정 준비 중입니다.");
+  try {
+    const r = await PortOne.requestPayment({ storeId: STORE_ID, channelKey: PAY_CHANNEL, paymentId: "sjkreviewpay" + Date.now().toString(36),
+      orderName: "송장콕 2027-02 이용 요금", totalAmount: 13420, currency: "CURRENCY_KRW", payMethod: "CARD",
+      customer: { customerId: "review-agency", fullName: "심사용대리점", phoneNumber: "07079548961", email: "seojumopenrun@gmail.com" }, redirectUrl: back("pay") });
+    if (r && r.code) msg("pmsg", "결제가 취소되었습니다: " + (r.message || r.code)); else if (r) msg("pmsg", "✓ 결제가 완료되었습니다.", true);
+  } catch (e) { msg("pmsg", "오류: " + (e.message || e)); }
+};
+(() => { const q = new URLSearchParams(location.search), d = q.get("done"); if (!d) return; history.replaceState(null, "", location.pathname);
+  const fail = q.get("code"); setTimeout(() => msg(d === "bill" ? "bmsg" : "pmsg", fail ? "취소되었습니다: " + (q.get("message") || fail) : (d === "bill" ? "✓ 카드 자동결제가 등록되었습니다." : "✓ 결제가 완료되었습니다."), !fail), 50); })();
+show();
+</script>
+</body>
+</html>
