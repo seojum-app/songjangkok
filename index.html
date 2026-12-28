@@ -26,14 +26,55 @@ nav .links a{color:var(--muted);text-decoration:none}
 .nbtn{margin-left:4px;padding:7px 14px;border-radius:10px;background:var(--accent);color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 @media (max-width:560px){nav .links{display:none}.nbtn{margin-left:auto}.tag{display:none}}
 html{scroll-padding-top:60px}
-.hero{padding-top:48px;padding-bottom:36px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
-.hero-pic{justify-self:center;width:100%;max-width:440px}
-.hero-img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 12px 32px rgba(20,23,41,.14)}
-@media (max-width:760px){.hero h1{font-size:clamp(26px,7.4vw,40px)}.hero{grid-template-columns:1fr;padding-top:20px}.hero-pic{max-width:420px;order:-1;margin:0 auto}.hero-img{aspect-ratio:4/3;object-fit:cover;object-position:60% 30%}}
+.hero-bg{position:relative;color:#fff;background:#0D1230 image-set(url(img/owner-bg.webp) type("image/webp"),url(img/owner-bg.jpg) type("image/jpeg")) 72% 30%/cover no-repeat;background-image:url(img/owner-bg.jpg);background-image:image-set(url(img/owner-bg.webp) type("image/webp"),url(img/owner-bg.jpg) type("image/jpeg"));overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,13,38,.94) 0%,rgba(9,13,38,.84) 45%,rgba(9,13,38,.62) 100%)}
+.hero-bg>*{position:relative}
+.hero{padding-top:64px;padding-bottom:56px;max-width:1080px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero .in{max-width:560px}
+/* 오른쪽 서비스 가이드 카드(자동으로 넘어감) */
+.guide{background:#fff;color:#141729;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px 20px 14px;max-width:440px;width:100%;justify-self:end}
+.g-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #E6E9F2}
+.g-top .ic{width:34px;height:34px;border-radius:50%;background:#E7EBFF;display:grid;place-items:center;font-weight:900;color:#1F3FD1}
+.g-top b{font-size:15px;display:block;line-height:1.2}.g-top small{font-size:12px;color:#6B7080}
+.g-top .live{margin-left:auto;font-size:11px;font-weight:800;color:#1E9E5A}.g-top .live:before{content:"● "}
+.g-stage{position:relative;height:350px;overflow:hidden}
+.slide{position:absolute;inset:0;padding-top:14px;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.s-tag{display:inline-block;font-size:11px;font-weight:800;color:#1F3FD1;background:#E7EBFF;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.hero .guide .s-h{font-size:16px;font-weight:900;margin:0 0 10px;color:#141729;line-height:1.4}
+.bub{background:#F1F3F8;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.55;max-width:86%}
+.bub.me{background:#FEE500;margin-left:auto}
+.who{font-size:11px;color:#6B7080;margin:6px 0 4px}
+.okline{margin-top:12px;font-size:12px;font-weight:800;color:#1E9E5A;text-align:center;background:#EAF7F0;border-radius:999px;padding:6px}
+.row{display:flex;align-items:center;gap:8px;border:1px solid #E6E9F2;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.row .d{font-size:14px}.row .n{font-weight:800;min-width:46px}.row .a{color:#6B7080;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px}
+.w.y{background:#FFF4D6;color:#B26A00}.w.r{background:#FDECEC;color:#D93A3A}.w.g{background:#EAF7F0;color:#1E9E5A}
+.xl{width:100%;border-collapse:collapse;font-size:12px;margin-top:2px}
+.xl th{background:#1E7145;color:#fff;font-weight:700;padding:6px 4px;border:1px solid #1E7145}
+.xl td{border:1px solid #DDE1EC;padding:6px 4px;text-align:center;white-space:nowrap}
+.xbtn{margin-top:12px;background:#1F3FD1;color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:10px;text-align:center}
+.g-dots{display:flex;justify-content:center;gap:6px;padding-top:8px}
+.g-dots button{width:7px;height:7px;border-radius:50%;border:0;background:#C9CEE0;padding:0;cursor:pointer}
+.g-dots button.on{width:20px;border-radius:4px;background:#1F3FD1}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
 .nw{white-space:nowrap}
-.hero h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;margin:0 0 16px;font-weight:900}
-.hero h1 b{color:var(--accent)}
-.hero p{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.28;margin:0 0 18px;font-weight:900;letter-spacing:-.5px;color:#fff}
+.hero h1 b{color:#fff;background:linear-gradient(transparent 74%,rgba(255,200,61,.85) 74%,rgba(255,200,61,.85) 96%,transparent 96%);padding:0 2px}
+.hero p{font-size:clamp(16px,2.2vw,18px);color:rgba(255,255,255,.82);margin:0 0 28px}
+.hero .btn.p{background:var(--yellow);border-color:var(--yellow);color:#141729}
+.hero .btn.s{color:#fff;border-color:rgba(255,255,255,.55)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:14px;color:rgba(255,255,255,.85)}
+.checks span:before{content:"✓ ";color:var(--yellow);font-weight:900}
+.stats{border-top:1px solid rgba(255,255,255,.14);background:rgba(9,13,38,.55)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);max-width:1080px}
+.stats div div{padding:22px 16px;border-left:1px solid rgba(255,255,255,.12)}
+.stats div div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(22px,3vw,30px);font-weight:900;color:#fff}
+.stats small{font-size:13px;color:rgba(255,255,255,.72)}
+@media (max-width:760px){.hero-bg{background-position:68% 20%}.hero-bg::before{background:linear-gradient(180deg,rgba(9,13,38,.55) 0%,rgba(9,13,38,.88) 45%,rgba(9,13,38,.96) 100%)}.hero{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:40px}.guide{justify-self:center}.hero h1{font-size:clamp(28px,8vw,40px)}.stats .wrap{grid-template-columns:1fr 1fr}.stats div div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
 .btn.p{background:var(--accent);color:#fff}
@@ -64,6 +105,18 @@ footer{border-top:1px solid var(--line);background:var(--surface);color:var(--mu
 footer .wrap{padding-block:26px 34px}
 footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
 footer p{margin:2px 0}
+
+/* 12/28 메뉴별 큰 제목 배너(어두운 배경 + 오른쪽 사진) */
+.band{background:linear-gradient(120deg,#0D1230 0%,#141A42 60%,#1A2150 100%);color:#fff;border-top:1px solid rgba(255,255,255,.06)}
+.band-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px;max-width:1080px}
+.band .pill{margin-bottom:16px}
+.band h2{font-size:clamp(30px,4.4vw,48px);line-height:1.28;font-weight:900;letter-spacing:-.5px;margin:0 0 16px;color:#fff}
+.band p{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.78);margin:0 0 26px;max-width:520px}
+.band .btn.p{background:var(--yellow);border-color:var(--yellow);color:#141729}
+.band .btn.s{color:#fff;border-color:rgba(255,255,255,.5)}
+.band img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.band + section{border-top:0}
+@media (max-width:760px){.band-in{grid-template-columns:1fr;gap:24px;padding-top:44px;padding-bottom:40px}.band img{max-width:520px;aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -74,18 +127,67 @@ footer p{margin:2px 0}
   <a class="nbtn" href="join/">가입 신청</a>
 </div></nav>
 
-<div class="wrap hero">
-  <div>
+<header class="hero-bg" role="img" aria-label="택배 상자가 쌓인 대리점 사무실에서 휴대폰을 보며 웃는 대표">
+<div class="wrap hero"><div class="in">
+  <span class="pill">처음 7일 무료 · 쓴 만큼만 후불</span>
   <h1><span class="nw">카톡·문자 택배 주문,</span><br><span class="nw">아직도 직접 치시나요?</span><br><b class="nw">이제 확인만 누르세요</b></h1>
   <p>송장콕은 택배 대리점용 안드로이드 앱입니다. 거래처가 보낸 주문 메시지에서 받는 분 이름·전화·주소를 자동으로 정리하고, 택배사에 바로 올릴 수 있는 엑셀 파일을 만들어 드립니다.</p>
-  <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="#price">요금 보기</a></div>
-  </div>
-  <picture class="hero-pic"><source srcset="img/owner.webp" type="image/webp"><img class="hero-img" src="img/owner.jpg" width="880" height="805" alt="택배 상자가 쌓인 대리점 사무실에서 휴대폰을 보며 웃는 대표" fetchpriority="high"></picture>
+  <div class="btns"><a class="btn p" href="join/">가입 신청 →</a><a class="btn s" href="#how">어떻게 쓰나요</a></div>
+  <div class="checks"><span>카카오톡·문자 모두</span><span>주소 실존 확인</span><span>기본 요금 위약금 없음</span></div>
 </div>
+<div class="guide" aria-label="송장콕 사용 흐름 미리보기 (예시 화면)">
+  <div class="g-top"><span class="ic">콕</span><div><b>송장콕</b><small>주문함 · 예시 화면</small></div><span class="live">자동 수집 중</span></div>
+  <div class="g-stage">
+    <div class="slide on">
+      <span class="s-tag">1 · 주문 자동 수집</span><p class="s-h">거래처 카톡·문자가 오면 주문만 골라 모읍니다</p>
+      <div class="who">OO수산 · 카카오톡</div>
+      <div class="bub">내일 2박스 보내주세요<br>김예시 010-1234-5678<br>경남 통영시 OO로 12, 101동 203호</div>
+      <div class="who">가족 단톡방</div>
+      <div class="bub" style="opacity:.45">저녁 뭐 먹을래?</div>
+      <div class="okline">✓ 주문 1건 감지 · 일반 대화는 저장 안 함</div>
+    </div>
+    <div class="slide">
+      <span class="s-tag">2 · 자동 정리·확인</span><p class="s-h">받는 분·전화·주소를 정리하고 바로 표시합니다</p>
+      <div class="row"><span class="d">🟢</span><span class="n">김예시</span><span class="a">경남 통영시 OO로 12, 101동 203호</span><span class="w g">2박스</span></div>
+      <div class="row"><span class="d">🟢</span><span class="n">이예시</span><span class="a">부산 강서구 OO로 29</span><span class="w g">1박스</span></div>
+      <div class="row"><span class="d">🟡</span><span class="n">박예시</span><span class="a">OO구 OO동 45-2</span><span class="w y">시·도 확인</span></div>
+      <div class="row"><span class="d">🔴</span><span class="n">최예시</span><span class="a">010-12-345</span><span class="w r">전화 오류</span></div>
+      <div class="okline">✓ 주소가 실제로 있는지까지 확인</div>
+    </div>
+    <div class="slide">
+      <span class="s-tag">3 · 거래처 확인 요청</span><p class="s-h">틀린 주문은 거래처에 알림톡으로 물어봅니다</p>
+      <div class="who">거래처가 받는 알림톡</div>
+      <div class="bub me">[송장콕] OO대리점 확인 요청<br>받는 분 최예시님의 전화번호를 확인해 주세요.<br><b>▶ 수정하기</b></div>
+      <div class="who" style="text-align:right">거래처가 수정</div>
+      <div class="bub" style="margin-left:auto">010-1234-5678 로 고쳤어요</div>
+      <div class="okline">✓ 고친 내용이 앱에 자동 반영 → 🟢</div>
+    </div>
+    <div class="slide">
+      <span class="s-tag">4 · 택배사 엑셀</span><p class="s-h">택배사 업로드 양식 그대로 엑셀을 만듭니다</p>
+      <table class="xl"><tr><th>받는 분</th><th>전화</th><th>주소</th><th>수량</th></tr>
+      <tr><td>김예시</td><td>010-1234-…</td><td>경남 통영시…</td><td>2</td></tr>
+      <tr><td>이예시</td><td>010-2345-…</td><td>부산 강서구…</td><td>1</td></tr>
+      <tr><td>최예시</td><td>010-1234-…</td><td>경남 거제시…</td><td>1</td></tr></table>
+      <div class="xbtn">CJ대한통운 엑셀 저장 · 12건</div>
+      <div class="okline">✓ 키보드 입력 없이 업로드 준비 끝</div>
+    </div>
+  </div>
+  <div class="g-dots" role="tablist"></div>
+</div>
+</div>
+<div class="stats"><div class="wrap">
+  <div><b>2,900원~</b><small>월 구독료 (부가세 별도)</small></div>
+  <div><b>7일</b><small>가입 후 무료 체험</small></div>
+  <div><b>🟢🟡🔴</b><small>주문마다 확인 표시</small></div>
+  <div><b>휴대폰 안</b><small>주문 원문은 서버에 저장 안 함</small></div>
+</div></div>
+</header>
 
-<section id="how"><div class="wrap">
-  <h2>이렇게 씁니다</h2>
-  <p class="lead">하루 100건 주문 기준, 1시간 30분~2시간 걸리던 엑셀 입력을 확인 몇 번으로 줄입니다.</p>
+<div class="band" id="how"><div class="wrap band-in">
+  <div><span class="pill">사용 방법</span><h2><span class="nw">4단계면</span><br><span class="nw">주문 정리 끝</span></h2><p>하루 100건 주문 기준, 1시간 30분~2시간 걸리던 엑셀 입력을 확인 몇 번으로 줄입니다.</p><div class="btns"><a class="btn p" href="join/">가입 신청 →</a></div></div>
+  <img src="img/sec-how.jpg" width="880" height="660" alt="노트북 엑셀 화면과 송장, 포장 테이프가 놓인 대리점 작업대" loading="lazy">
+</div></div>
+<section><div class="wrap">
   <div class="grid">
     <div class="card"><span class="num">1</span><h3>주문 자동 수집</h3><p>거래처 카카오톡·문자 알림에서 주문 메시지를 모읍니다. 일반 대화와 광고 문자는 걸러냅니다.</p></div>
     <div class="card"><span class="num">2</span><h3>자동 정리·확인</h3><p>받는 분·전화·주소·박스 수를 정리하고 주소가 실제로 있는지 확인합니다. 🟢 바로 보내도 됨 · 🟡 확인 권장 · 🔴 수정 필요로 표시합니다.</p></div>
@@ -94,9 +196,11 @@ footer p{margin:2px 0}
   </div>
 </div></section>
 
-<section id="price"><div class="wrap">
-  <h2>요금</h2>
-  <p class="lead">월 구독료 + 주문 건수별 이용료. <b>그달 건수가 속한 줄</b>로 계산하며, 요금제를 미리 고를 필요가 없습니다. 구간이 바뀌어도 늘어난 건수만큼만 오릅니다.</p>
+<div class="band" id="price"><div class="wrap band-in">
+  <div><span class="pill">요금</span><h2><span class="nw">쓴 만큼만,</span><br><span class="nw">다음 달에 내세요</span></h2><p>월 구독료 + 주문 건수별 이용료. 요금제를 고를 필요 없이 그달 건수가 속한 줄로 계산하고, 구간이 바뀌어도 늘어난 건수만큼만 오릅니다. (부가세 별도)</p><div class="btns"><a class="btn p" href="join/">7일 무료로 시작 →</a></div></div>
+  <img src="img/sec-price.jpg" width="880" height="660" alt="계산기와 영수증, 휴대폰이 놓인 사무실 책상" loading="lazy">
+</div></div>
+<section><div class="wrap">
   <div class="tbl"><table>
     <tr><th>월 주문 건수</th><th>월 구독료</th><th>주문 1건당</th></tr>
     <tr><td>1 ~ 1,000건</td><td class="price">2,900원</td><td class="price">31원</td></tr>
@@ -121,8 +225,11 @@ footer p{margin:2px 0}
   </ul>
 </div></section>
 
-<section id="pay"><div class="wrap">
-  <h2>결제·해지·환불</h2>
+<div class="band" id="pay"><div class="wrap band-in">
+  <div><span class="pill">결제·해지</span><h2><span class="nw">카드 한 번 등록하면</span><br><span class="nw">매달 자동 결제</span></h2><p>매월 1일 지난달 사용분을 등록 카드로 결제합니다. 기본 요금은 약정·위약금이 없고, 결제 전날 사용 건수와 금액을 미리 알려 드립니다.</p><div class="btns"><a class="btn p" href="join/">가입 신청 →</a></div></div>
+  <img src="img/sec-pay.jpg" width="880" height="660" alt="카드와 휴대폰을 든 손" loading="lazy">
+</div></div>
+<section><div class="wrap">
   <dl>
     <dt>결제 방법</dt>
     <dd>이 홈페이지에서 사업자 정보와 신용·체크카드를 등록하면, 매월 1일부터 말일까지의 사용량을 마감해 <b>다음 달 1일</b>에 등록 카드로 자동 결제됩니다. 결제 당일 오전에 지난달 사용 건수와 결제 금액을 알림톡으로 안내합니다. 사용 건수는 앱에서 언제든 확인할 수 있습니다.</dd>
@@ -148,12 +255,11 @@ footer p{margin:2px 0}
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
-  <h2>시범 사용·문의</h2>
-  <p class="lead">현재 경남 지역 택배 대리점과 시범 운영 중입니다. 시범 사용을 원하시면 연락 주세요.</p>
-  <div class="btns"><a class="btn p" href="join/">가입 신청</a><a class="btn s" href="tel:07079548961">070-7954-8961</a><a class="btn s" href="mailto:seojumopenrun@gmail.com?subject=%5B%EC%86%A1%EC%9E%A5%EB%B9%84%EC%84%9C%5D%20%EC%8B%9C%EB%B2%94%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98">이메일 문의</a></div>
-  <p class="note">웹 시연판(예전 버전)은 <a href="./demo/">여기</a>에서 볼 수 있습니다.</p>
-</div></section>
+<div class="band" id="contact"><div class="wrap band-in">
+  <div><span class="pill">시범 사용·문의</span><h2><span class="nw">지금 경남에서</span><br><span class="nw">시범 운영 중입니다</span></h2><p>시범 사용을 원하시면 가입 신청을 남기거나 연락 주세요. 웹 시연판(예전 버전)은 <a href="./demo/" style="color:#FFC83D">여기</a>에서 볼 수 있습니다.</p><div class="btns"><a class="btn p" href="join/">가입 신청 →</a><a class="btn s" href="tel:07079548961">070-7954-8961</a><a class="btn s" href="mailto:seojumopenrun@gmail.com?subject=%5B%EC%86%A1%EC%9E%A5%EC%BD%95%5D%20%EC%8B%9C%EB%B2%94%20%EC%82%AC%EC%9A%A9%20%EB%AC%B8%EC%9D%98">이메일 문의</a></div></div>
+  <img src="img/sec-contact.jpg" width="880" height="660" alt="창고에서 상자를 포장하며 웃는 대리점 대표" loading="lazy">
+</div></div>
+
 
 <footer><div class="wrap">
   <div class="fl"><a href="./terms/"><b>이용약관</b></a><a href="./privacy/">개인정보처리방침</a><a href="./entrust/">위탁 계약</a><a href="./withdraw/">탈퇴 신청</a><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7832402434" target="_blank" rel="noopener">사업자정보 확인</a></div>
@@ -161,5 +267,13 @@ footer p{margin:2px 0}
   <p>주소 경상남도 창원시 성산구 창이대로 737 · 대표 전화 070-7954-8961 · 이메일 seojumopenrun@gmail.com</p>
   <p>송장콕은 서줌이 운영하는 택배 대리점용 소프트웨어 서비스입니다.</p>
 </div></footer>
+<script>
+// 오른쪽 가이드 카드: 4.5초마다 다음 장, 점을 누르면 이동, 마우스를 올리면 멈춤
+(function(){var g=document.querySelector('.guide');if(!g)return;var sl=g.querySelectorAll('.slide'),dots=g.querySelector('.g-dots'),i=0,t;
+for(var k=0;k<sl.length;k++){var b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번째 화면');(function(n){b.onclick=function(){go(n);start()}})(k);dots.appendChild(b)}
+function go(n){sl[i].classList.remove('on');dots.children[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');dots.children[i].classList.add('on')}
+function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},4500)}
+dots.children[0].classList.add('on');g.onmouseenter=function(){clearInterval(t)};g.onmouseleave=start;start();})();
+</script>
 </body>
 </html>
