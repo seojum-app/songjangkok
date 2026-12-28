@@ -36,6 +36,15 @@ footer .wrap{padding-block:20px}
 </style>
 </head>
 <body>
+<style>
+.snav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.snav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;height:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.snav .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.snav .lk{margin-left:auto;display:flex;gap:14px;font-size:14px}.snav .lk a{color:var(--muted);text-decoration:none}
+.snav .nb{padding:7px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (max-width:560px){.snav .lk{display:none}.snav .nb{margin-left:auto}}
+</style>
+<nav class="snav" aria-label="송장콕 메뉴"><div class="in"><a class="brand" href="/" title="송장콕 홈"><svg width="30" height="30" viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#1F3FD1"/><path d="M30 50 L64 34 L98 50 L98 88 L64 104 L30 88 Z" fill="#fff"/><path d="M30 50 L64 66 L98 50" fill="none" stroke="#1F3FD1" stroke-width="6" stroke-linejoin="round"/><path d="M64 66 L64 104" stroke="#1F3FD1" stroke-width="6"/><circle cx="98" cy="34" r="15" fill="#FFC83D"/><path d="M91 34 l5 5 l9 -10" fill="none" stroke="#1F3FD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>송장콕</a><div class="lk"><a href="/#how">사용 방법</a><a href="/#price">요금</a><a href="/#contact">문의</a></div><a class="nb" href="/join/">가입 신청</a></div></nav>
 <header><div class="wrap">
   <h1>송장콕 이용약관</h1>
   <p>택배 대리점용 주문 자동 입력 서비스 · 운영: 서줌</p>
@@ -46,7 +55,7 @@ footer .wrap{padding-block:20px}
   <strong>한눈에 보기</strong>
   <ul>
     <li>송장콕은 택배 대리점 등 <b>사업자</b>를 위한 업무용 서비스입니다.</li>
-    <li>요금은 월 구독료 + 주문 건수별 이용료이며, <b>그달 주문 건수가 속한 구간의 요금</b>으로 계산해 <b>다음 달 1일</b>에 등록 카드로 결제합니다(부가세 포함).</li>
+    <li>요금은 월 구독료 + 주문 건수별 이용료이며, <b>그달 주문 건수가 속한 구간의 요금</b>으로 계산해 <b>다음 달 1일</b>에 등록 카드로 결제합니다(부가세 별도).</li>
     <li>언제든 해지할 수 있고, 해지일까지 사용분만 결제됩니다(월 구독료는 일할 계산). 기본 요금에는 약정·위약금이 없으며, 1년 약정 할인(선택, 10%)을 받다가 중도 해지하면 받은 할인액만 정산합니다(제6조의2).</li>
     <li>AI가 정리한 주문은 택배사에 접수하기 전에 회원이 확인해야 합니다. 시스템 오류로 생긴 손해는 회사가 책임집니다.</li>
   </ul>
@@ -88,16 +97,16 @@ footer .wrap{padding-block:20px}
 <h2>제6조 (요금)</h2>
 <div class="tbl"><table>
 <tr><th>월 주문 건수</th><th>월 구독료</th><th>주문 1건당</th></tr>
-<tr><td>1 ~ 1,000건</td><td>2,900원</td><td>30원</td></tr>
-<tr><td>1,001 ~ 3,000건</td><td>12,900원</td><td>20원</td></tr>
-<tr><td>3,001 ~ 7,000건</td><td>30,900원</td><td>14원</td></tr>
-<tr><td>7,001 ~ 10,000건</td><td>44,900원</td><td>12원</td></tr>
-<tr><td>10,001건 이상</td><td>64,900원</td><td>10원</td></tr>
+<tr><td>1 ~ 1,000건</td><td>2,900원</td><td>31원</td></tr>
+<tr><td>1,001 ~ 3,000건</td><td>12,900원</td><td>21원</td></tr>
+<tr><td>3,001 ~ 7,000건</td><td>27,900원</td><td>16원</td></tr>
+<tr><td>7,001 ~ 10,000건</td><td>41,900원</td><td>14원</td></tr>
+<tr><td>10,001건 이상</td><td>61,900원</td><td>12원</td></tr>
 </table></div>
 <ol>
-<li>요금은 모두 부가세 포함입니다.</li>
+<li>요금은 모두 부가세 별도이며, 회사는 청구액에 부가가치세 10%를 더해 청구합니다.</li>
 <li>회사는 사용 기간이 끝나면 그달 주문 건수가 속한 구간의 <b>월 구독료 + 주문 건수 × 1건당 요금</b>을 청구합니다. 그달 주문이 0건이면 청구하지 않습니다.</li>
-<li>거래처 확인 요청 알림톡을 쓰는 경우, 발송에 성공한 건에 한해 1통당 14원(부가세 포함)을 따로 청구합니다.</li>
+<li>거래처 확인 요청 알림톡을 쓰는 경우, 발송에 성공한 건에 한해 1통당 13원(부가세 별도)을 따로 청구합니다.</li>
 <li>주문 건수는 서비스가 주문 정리를 마친 받는 분 수를 기준으로 셉니다. 다만 같은 날 같은 휴대폰에서 같은 받는 분(성명과 전화번호가 같음)의 주문이 두 번 이상 정리되어 회원이 그중 하나를 목록에서 빼거나 지우면, 그만큼 건수에서 뺍니다. 같은 대화방을 여러 휴대폰에서 수집하면 휴대폰마다 따로 세어지므로, 회원은 같은 대화방을 한 휴대폰에서만 수집합니다. 회원은 앱에서 이번 달 사용 건수와 예상 요금을 확인할 수 있습니다.</li>
 <li>월 중간에 가입하거나 해지한 달의 월 구독료는 실제 이용한 날수만큼 일할 계산합니다.</li>
 <li>처음 가입한 회원은 가입 승인일부터 <b>7일간 무료</b>로 이용할 수 있습니다. 이 기간의 사용분과 월 구독료는 청구하지 않으며, 회사는 무료 기간이 끝나기 2일 전까지 알림톡 등으로 유료 전환 일자와 요금을 알립니다. 회원은 무료 기간 중 해지하면 요금을 내지 않습니다.</li>
