@@ -57,6 +57,15 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
+<style>
+.snav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.snav .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;height:56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.snav .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none}
+.snav .lk{margin-left:auto;display:flex;gap:14px;font-size:14px}.snav .lk a{color:var(--muted);text-decoration:none}
+.snav .nb{padding:7px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (max-width:560px){.snav .lk{display:none}.snav .nb{margin-left:auto}}
+</style>
+<nav class="snav" aria-label="송장콕 메뉴"><div class="in"><a class="brand" href="/" title="송장콕 홈"><svg width="30" height="30" viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#1F3FD1"/><path d="M30 50 L64 34 L98 50 L98 88 L64 104 L30 88 Z" fill="#fff"/><path d="M30 50 L64 66 L98 50" fill="none" stroke="#1F3FD1" stroke-width="6" stroke-linejoin="round"/><path d="M64 66 L64 104" stroke="#1F3FD1" stroke-width="6"/><circle cx="98" cy="34" r="15" fill="#FFC83D"/><path d="M91 34 l5 5 l9 -10" fill="none" stroke="#1F3FD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>송장콕</a><div class="lk"><a href="/#how">사용 방법</a><a href="/#price">요금</a><a href="/#contact">문의</a></div><a class="nb" href="/join/">가입 신청</a></div></nav>
 <header><div class="wrap">
   <h1>송장콕 탈퇴 신청</h1>
   <p>회원(대리점) 계정과 접속 코드 삭제 요청</p>
