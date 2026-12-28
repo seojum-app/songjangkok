@@ -113,7 +113,8 @@ function card(a) {
   const codes = el("ul", { cls:"codes" });
   for (const c of (a.access_codes || []).sort((x,y) => (y.active - x.active) || x.created_at.localeCompare(y.created_at))) {
     codes.append(el("li", {},
-      el("span", { cls: c.active ? "" : "off" }, `${c.code_hint}****`), el("span", {}, c.staff || "(공용)"), el("span", { cls:"muted" }, when(c.created_at)),
+      el("span", { cls: c.active ? "" : "off" }, `${c.code_hint}****`), el("span", {}, c.staff || "(공용)"), c.is_owner ? el("span", { cls:"tag" }, "대표 · 요금 보기") : null, el("span", { cls:"muted" }, when(c.created_at)),
+      c.active && c.is_owner === false ? el("button", { on:{ click:() => confirm(`${c.code_hint}**** (${c.staff||"공용"}) 코드를 대표 코드로 바꿀까요? 이 코드만 요금·결제 화면을 보고, 다른 코드는 본인 건수만 봅니다.`) && act(() => call({ op:"owner", id:a.id, code_id:c.id })) } }, "대표로 지정") : null,
       c.active ? el("button", { on:{ click:() => act(() => call({ op:"issue", id:a.id, staff:c.staff, replace:c.id }), d => showCode(d.code, a, c.staff)) } }, "재발급") : null,
       c.active ? el("button", { cls:"dng", on:{ click:() => confirm(`${c.code_hint}**** (${c.staff||"공용"}) 코드를 정지할까요? 1분 안에 그 폰이 로그인 화면으로 갑니다.`) && act(() => call({ op:"revoke", code_id:c.id })) } }, "정지") : el("span", { cls:"muted" }, "정지됨")));
   }
