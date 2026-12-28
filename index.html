@@ -268,11 +268,11 @@ footer p{margin:2px 0}
   <p>송장콕은 서줌이 운영하는 택배 대리점용 소프트웨어 서비스입니다.</p>
 </div></footer>
 <script>
-// 오른쪽 가이드 카드: 4.5초마다 다음 장, 점을 누르면 이동, 마우스를 올리면 멈춤
+// 오른쪽 가이드 카드: 3.5초마다 다음 장, 점을 누르면 이동, 마우스를 올리면 멈춤
 (function(){var g=document.querySelector('.guide');if(!g)return;var sl=g.querySelectorAll('.slide'),dots=g.querySelector('.g-dots'),i=0,t;
 for(var k=0;k<sl.length;k++){var b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'번째 화면');(function(n){b.onclick=function(){go(n);start()}})(k);dots.appendChild(b)}
 function go(n){sl[i].classList.remove('on');dots.children[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');dots.children[i].classList.add('on')}
-function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},4500)}
+function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){go(i+1)},3500)}
 dots.children[0].classList.add('on');g.onmouseenter=function(){clearInterval(t)};g.onmouseleave=start;start();})();
 </script>
 </body>
